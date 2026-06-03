@@ -1,0 +1,41 @@
+services:
+  directus:
+    image: directus/directus:11
+    ports:
+      - "8055:8055"
+    volumes:
+      - ./directus-data/database:/directus/database
+      - ./directus-data/uploads:/directus/uploads
+      - ./directus-data/extensions:/directus/extensions
+    environment:
+      KEY: production-orders-key
+      SECRET: production-orders-secret
+      CORS_ENABLED: true
+      CORS_ORIGIN: true
+      DB_CLIENT: sqlite3
+      DB_FILENAME: /directus/database/data.db
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: admin123
+      WEBSOCKETS_ENABLED: true
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      DIRECTUS_URL: http://directus:8055
+      DIRECTUS_ADMIN_EMAIL: admin@example.com
+      DIRECTUS_ADMIN_PASSWORD: admin123
+    depends_on:
+      - directus
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "3001:3001"
+    depends_on:
+      - api

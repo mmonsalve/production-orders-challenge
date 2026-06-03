@@ -1,0 +1,17 @@
+{
+  "name": "production-orders-challenge",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "yarn workspace @production-orders/scheduler test",
+    "build": "yarn workspaces foreach -A run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  },
+  "packageManager": "yarn@1.22.22"
+}
